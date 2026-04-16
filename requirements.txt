@@ -1,0 +1,13 @@
+# GlowGo Dependencies
+
+# Core
+torch>=2.0.0
+numpy>=1.24.0
+
+# Terminal UI
+# (using built-in curses, no external deps)
+
+# Future: Model optimization
+# transformers>=4.30.0
+# accelerate>=0.20.0
+# bitsandbytes>=0.39.0
