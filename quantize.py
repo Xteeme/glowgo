@@ -11,19 +11,21 @@ from train import load_checkpoint
 
 def quantize_model_int8(model):
     """
-    Quantize model to INT8 using PyTorch dynamic quantization
-    Reduces model size by ~4x
+    Оптимизированное квантование для GlowGo.
+    Оставляем nn.Embedding в покое, так как он капризный,
+    и фокусируемся на nn.Linear (где сидит весь жир модели).
     """
-    print("Quantizing model to INT8...")
+    print("Quantizing model to INT8 (Safe mode)...")
     
-    # Quantize linear and embedding layers
+    # Мы явно указываем только nn.Linear. 
+    # Эмбеддинги на RPi 3B+ погоды не сделают, а ошибку вызывают.
     quantized_model = torch.quantization.quantize_dynamic(
         model,
-        {torch.nn.Linear, torch.nn.Embedding},
+        {torch.nn.Linear}, 
         dtype=torch.qint8
     )
     
-    print("INT8 quantization completed!")
+    print("INT8 quantization completed successfully!")
     return quantized_model
 
 
@@ -88,7 +90,7 @@ def main():
     
     # Load checkpoint
     checkpoint_path = os.path.join(os.path.dirname(__file__), 
-                                   'glowgo_checkpoint_best.pt')
+                                   'glowgo_checkpoint_final.pt')
     
     if not os.path.exists(checkpoint_path):
         print("ERROR: No checkpoint found!")

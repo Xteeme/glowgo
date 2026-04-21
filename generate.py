@@ -50,9 +50,9 @@ def main():
     # Configuration (must match training config)
     config = {
         'vocab_size': 120,
-        'd_model': 256,
-        'num_heads': 8,
-        'num_layers': 8,
+        'd_model': 384,
+        'num_heads': 12,
+        'num_layers': 12,
         'context_length': 256,
         'dropout': 0.1,
     }
@@ -73,7 +73,7 @@ def main():
     
     # Load checkpoint
     checkpoint_path = os.path.join(os.path.dirname(__file__), 
-                                   'glowgo_checkpoint_best.pt')
+                                   'glowgo_checkpoint_step200.pt')
     
     if not os.path.exists(checkpoint_path):
         print("ERROR: No checkpoint found!")

@@ -266,9 +266,9 @@ if __name__ == "__main__":
     # Configuration
     config = {
         'vocab_size': 120,
-        'd_model': 256,
-        'num_heads': 8,
-        'num_layers': 8,
+        'd_model': 384,
+        'num_heads': 12,
+        'num_layers': 12,
         'context_length': 256,
         'dropout': 0.1,
         'batch_size': 32,
